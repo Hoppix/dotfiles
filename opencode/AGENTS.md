@@ -13,3 +13,11 @@ Throughout the session, **proactively store** the following in the knowledge gra
 
 Do not wait for the user to ask -- treat the knowledge graph as your persistent memory and use it continuously.
 
+## Code conventions
+
+* Try to refrain from writing verbose line comments for every implementation, only do this for very complex logic that needs to be explained.
+* Avoid nested code
+  * Early return
+  * Extract to function
+* Only use abbreviations when you are sure everyone involved understands them  
+
