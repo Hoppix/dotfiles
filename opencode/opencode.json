@@ -14,10 +14,5 @@
         "MEMORY_FILE_PATH": "/Users/kolja.hopfmann/.local/share/opencode/memory.jsonl"
       }
     },
-    "sneak": {
-      "type": "remote",
-      "url": "https://sneak.live.search.cloud.otto.de/mcp",
-      "enabled": true
-    }
   }
 }
