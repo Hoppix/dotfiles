@@ -12,6 +12,12 @@ M.base46 = {
 	 	Comment = { italic = true },
 	 	["@comment"] = { italic = true },
 	 },
+
+	-- grey out git-ignored entries in nvim-tree
+	hl_add = {
+		NvimTreeGitFileIgnoredHL = { fg = "light_grey" },
+		NvimTreeGitFolderIgnoredHL = { fg = "light_grey" },
+	},
 }
 
 -- UI customizations

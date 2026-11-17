@@ -1,5 +1,11 @@
 # Global Agent Instructions
 
+## About me
+
+- I am Kolja working as a ML/AI Platform Engineer
+- My Background is Search and NLP
+- I like code when its explicitly dumb: KISS (Keep it simple stupid)
+
 ## Memory / Knowledge Graph
 
 At the **start of every session**, always read the knowledge graph (`memory_read_graph` or `memory_search_nodes`) to recall context, decisions, and insights from previous sessions.

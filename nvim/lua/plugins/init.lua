@@ -34,7 +34,6 @@ return {
         "yaml-language-server",
         "html-lsp",
         "css-lsp",
-        "jdtls",
         -- Formatters/linters
         "stylua",
         "prettier",
@@ -47,7 +46,6 @@ return {
         -- Debuggers for current stack
         "delve",
         "debugpy",
-        "kotlin-debug-adapter",
         -- Typst
         "tinymist",
       }
@@ -70,7 +68,13 @@ return {
   },
 
   -- File explorer
-  { "nvim-tree/nvim-tree.lua", opts = {} },
+  {
+    "nvim-tree/nvim-tree.lua",
+    opts = {
+      filters = { dotfiles = false, git_ignored = false },
+      renderer = { highlight_git = "name" },
+    },
+  },
 
   -- Tmux navigation
   { "christoomey/vim-tmux-navigator", lazy = false },
@@ -81,10 +85,11 @@ return {
   -- Treesitter languages
   {
     "nvim-treesitter/nvim-treesitter",
-    opts = {
-      ensure_installed = {
-        "vim",
-        "vimdoc",
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+    config = function()
+      require("nvim-treesitter").install {
         "lua",
         "html",
         "css",
@@ -96,12 +101,19 @@ return {
         "python",
         "go",
         "terraform",
-        "java",
-        "kotlin",
-        "rust",
         "typst",
-      },
-    },
+        "markdown",
+      }
+
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+          if not pcall(vim.treesitter.start, args.buf) then
+            return
+          end
+          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end,
+      })
+    end,
   },
 
   -- DAP core and UI

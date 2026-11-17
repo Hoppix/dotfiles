@@ -10,8 +10,10 @@
 * install [oh-my-zsh](https://ohmyz.sh/)
 * install [Agave Nerd Font](https://www.nerdfonts.com/)
 * clone [dotfiles](https://github.com/Hoppix/dotfiles)
-* copy into ``~/.config`` ``alacritty`` ``tmux`` ``hoppix``
-* add ``source ~/.config/hoppix/.hoppix_zshrc`` at the end of ``.zshrc``
+* copy into ``~/.config`` ``ghostty`` ``tmux`` ``hoppix`` ``bat`` ``k9s`` ``git`` (``alacritty`` on linux)
+* copy ``zsh/.zshrc`` ``zsh/.zprofile`` ``zsh/.p10k.zsh`` into ``~``
+  (``.zshrc`` already sources ``~/.config/hoppix/.hoppix_zshrc``)
+* work-specific shell config lives outside this repo and is sourced from ``.zshrc`` as an extra line
 
 ### tmux
 
@@ -50,6 +52,17 @@
 * copy config files:
   * linux ``cp -r vscode ~/.config/``
   * macos ``cp -r vscode/keybindings.json '~/Application Support/code/User'`` and ``cp -r vscode/settings.json '~/Application Support/code/User/'``
+
+## claude code
+
+* copy ``claude/CLAUDE.md`` ``claude/settings.json`` ``claude/themes`` ``claude/skills`` into ``~/.claude/``
+* add the MCP servers from ``claude/mcp.json``, e.g. ``claude mcp add-json memory '<json>' -s user``
+  (fix ``MEMORY_FILE_PATH`` to an absolute path)
+* ``settings.local.json`` and work MCP servers are machine-local and not tracked
+
+## opencode
+
+* ``cp -r opencode ~/.config/`` (``service.json`` holds a generated password and is not tracked)
 
 ## window manager
 

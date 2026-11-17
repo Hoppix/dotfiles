@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__hf-mcp-server__hf_fs",
+      "mcp__memory",
+      "Bash(git -C . status --short)",
+      "Bash(uv add *)",
+      "Bash(uv run *)",
+      "Bash(uv --version)"
+    ],
+    "defaultMode": "default"
+  },
+  "model": "fable[1m]",
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); dir=$(echo \"$input\" | jq -r '.workspace.current_dir // .cwd'); model=$(echo \"$input\" | jq -r '.model.display_name'); used=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); cu=$(echo \"$input\" | jq -r '.context_window.total_input_tokens // empty'); ct=$(echo \"$input\" | jq -r '.context_window.context_window_size // empty'); short=$(echo \"$dir\" | sed \"s|^$HOME|~|\" | awk -F/ '{o=\"\"; for(i=1;i<=NF;i++){p=$i; if(i>1 && i<NF && length(p)>1) p=substr(p,1,1); o=o (i>1?\"/\":\"\") p} print o}'); branch=$(git -C \"$dir\" --no-optional-locks symbolic-ref --short HEAD 2>/dev/null || git -C \"$dir\" --no-optional-locks rev-parse --short HEAD 2>/dev/null); printf '\\033[38;2;122;162;247m%s\\033[0m' \"$short\"; [ -n \"$branch\" ] && printf ' \\033[38;2;158;206;106m%s\\033[0m' \"$branch\"; printf ' \\033[38;2;187;154;247m%s\\033[0m' \"$model\"; ctx=''; [ -n \"$used\" ] && ctx=$(printf '%.0f%%' \"$used\"); fmt() { awk -v n=\"$1\" 'BEGIN{if(n>=1000000)printf \"%.1fM\",n/1000000; else if(n>=1000)printf \"%.0fk\",n/1000; else printf \"%d\",n}'; }; tok=''; if [ -n \"$cu\" ] && [ -n \"$ct\" ]; then tok=\"$(fmt \"$cu\")/$(fmt \"$ct\")\"; elif [ -n \"$ct\" ]; then tok=\"of $(fmt \"$ct\")\"; elif [ -n \"$cu\" ]; then tok=$(fmt \"$cu\"); fi; [ -n \"$tok\" ] && ctx=\"${ctx:+$ctx }$tok\"; [ -n \"$ctx\" ] && printf ' \\033[38;2;224;175;104mctx %s\\033[0m' \"$ctx\"; out=''; rt=''; fp=$(echo \"$input\" | jq -r '.rate_limits.five_hour.used_percentage // empty'); fr=$(echo \"$input\" | jq -r '.rate_limits.five_hour.resets_at // empty'); wp=$(echo \"$input\" | jq -r '.rate_limits.seven_day.used_percentage // empty'); pc() { if [ \"$(printf '%.0f' \"$1\")\" -ge 80 ]; then printf '\\033[38;2;247;118;142m%.0f%%\\033[38;2;125;207;255m' \"$1\"; else printf '%.0f%%' \"$1\"; fi; }; if [ -n \"$fp\" ]; then out=\"5h $(pc \"$fp\")\"; ep=''; case \"$fr\" in '') ;; *[!0-9.]*) ep=$(TZ=UTC date -j -f '%Y-%m-%dT%H:%M:%S' \"${fr%%[.+Zz]*}\" +%s 2>/dev/null);; *) ep=${fr%.*};; esac; [ \"${#ep}\" -gt 11 ] && ep=$((ep/1000)); [ -n \"$ep\" ] && rt=$(date -r \"$ep\" +%H:%M 2>/dev/null); [ -n \"$rt\" ] && out=\"$out ↻$rt\"; fi; [ -n \"$wp\" ] && out=\"${out:+$out }7d $(pc \"$wp\")\"; [ -n \"$out\" ] && printf ' \\033[38;2;125;207;255m%s\\033[0m' \"$out\"; echo"
+  },
+  "syntaxHighlightingDisabled": false,
+  "modelSettings": {
+    "claude-fable-5-1": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "tui": "fullscreen",
+  "theme": "custom:tokyonight-storm",
+  "editorMode": "normal"
+}

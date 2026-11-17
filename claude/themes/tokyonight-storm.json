@@ -1,0 +1,13 @@
+{
+  "name": "tokyonight-storm",
+  "base": "dark-ansi",
+  "overrides": {
+    "composerSidebarBackground": "#1f2335",
+    "diffAdded": "#283b4d",
+    "diffRemoved": "#3f2d3d",
+    "diffAddedDimmed": "#263245",
+    "diffRemovedDimmed": "#332b3c",
+    "diffAddedWord": "#305a6c",
+    "diffRemovedWord": "#6d3641"
+  }
+}

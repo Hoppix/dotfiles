@@ -81,7 +81,7 @@
     "editor.cursorSmoothCaretAnimation": "off",
     "editor.cursorStyle": "underline-thin",
     "editor.cursorSurroundingLines": 0,
-    "editor.defaultColorDecorators": true,
+    "editor.defaultColorDecorators": "auto",
     "editor.defaultFoldingRangeProvider": null,
     "editor.defaultFormatter": null,
     "editor.definitionLinkOpensInPeek": false,
@@ -110,7 +110,7 @@
     "editor.gotoLocation.multipleTypeDefinitions": "gotoAndPeek",
     "editor.guides.highlightActiveIndentation": false,
     "editor.hover.delay": 350,
-    "editor.hover.enabled": true,
+    "editor.hover.enabled": "on",
     "editor.hover.hidingDelay": 280,
     "editor.hover.sticky": false,
     "editor.insertSpaces": true,
@@ -283,7 +283,7 @@
     "workbench.editor.tabActionCloseVisibility": false,
     "workbench.iconTheme": "material-icon-theme",
     "workbench.layoutControl.enabled": false,
-    "workbench.preferredDarkColorTheme": "Tokyo Night",
+    "workbench.preferredDarkColorTheme": "Tokyo Night Storm",
     "workbench.preferredHighContrastColorTheme": "Tokyo Night Storm",
     "workbench.preferredHighContrastLightColorTheme": "Solarized Light",
     "workbench.preferredLightColorTheme": "Solarized Light",
@@ -439,14 +439,20 @@
             ]
         },
         {
-           "before": [
-            "<leader>",
-            "t",
-            "t"
-           ],
-              "commands": [
+            "before": [
+                "<leader>",
+                "t",
+                "t"
+            ],
+            "commands": [
                 "editor.action.rename"
-              ]
+            ]
         }
-    ]
+    ],
+    "atlascode.bitbucket.enabled": false,
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "python.analysis.typeCheckingMode": "basic",
+    "claudeCode.useTerminal": true,
+    "claudeCode.hideOnboarding": true,
+    "claudeCode.preferredLocation": "sidebar"
 }

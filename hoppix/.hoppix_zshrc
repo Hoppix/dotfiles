@@ -1,4 +1,3 @@
-eval $(ssh-agent -s)
 # your ssh key here
 # ssh-add ~/.ssh/github
 
@@ -20,11 +19,7 @@ source "$XDG_CONFIG_HOME/hoppix/.hoppix_aliases"
 # symlink for neovim
 # ln -s /usr/bin/nvim /usr/bin/vim
 
-# source brew
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-# source tmp
-tmux source ~/.config/tmux/tmux.conf
 
 # set default editor
 export EDITOR="nvim"
@@ -34,4 +29,3 @@ export VISUAL="$EDITOR"
 export SHELL="zsh"
 export TERMINAL="alacritty"
 
-clear

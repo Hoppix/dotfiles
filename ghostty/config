@@ -1,6 +1,7 @@
 
 background = "#1f2335"
 font-family = "Agave Nerd Font"
-theme = "tokyonight_moon"
+theme = "Tokyonight Storm"
 cursor-style = "underline"
 cursor-style-blink = "true"
+copy-on-select = clipboard
